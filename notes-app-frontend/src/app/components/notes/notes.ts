@@ -21,13 +21,48 @@ export class Notes implements OnInit {
   isEditing = false;
   editingId = "";
 
+  isAdmin = false;
+
   constructor(
     private noteService: Note,
     private router: Router
   ) {}
 
   ngOnInit(): void {
+    this.isAdmin = this.tokenRole() === "admin";
     this.getNotes();
+  }
+
+  // Read the role out of the JWT so the admin link only shows for admins
+  tokenRole(): string {
+
+    try {
+
+      const token = localStorage.getItem("token");
+
+      if (!token) {
+        return "";
+      }
+
+      const payload = token.split(".")[1]
+        .replace(/-/g, "+")
+        .replace(/_/g, "/");
+
+      return JSON.parse(atob(payload)).role || "";
+
+    } catch {
+
+      return "";
+
+    }
+
+  }
+
+  // Admin Dashboard
+  goToAdmin() {
+
+    this.router.navigate(["/admin"]);
+
   }
 
   // Get All Notes
