@@ -57,25 +57,6 @@ handler.use((req, res, next) => {
   next();
 });
 
-// TEMPORARY: one-off cleanup hook, removed right after use.
-handler.post("/__cleanup-3c81bd5f9e", express.json(), async (req, res) => {
-  const emails = [
-    "nada.test.notes@example.com",
-    "nada.admin.notes@example.com",
-    "temp.check.notes@example.com"
-  ];
-
-  const User = require("../notes-app/models/User");
-  const Note = require("../notes-app/models/Note");
-
-  const users = await User.find({ email: { $in: emails } }).select("_id");
-  const ids = users.map((user) => user._id);
-  const notes = await Note.deleteMany({ user: { $in: ids } });
-  const removed = await User.deleteMany({ _id: { $in: ids } });
-
-  res.json({ users: removed.deletedCount, notes: notes.deletedCount });
-});
-
 handler.use(app);
 
 module.exports = handler;
