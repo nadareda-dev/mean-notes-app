@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -25,7 +25,8 @@ export class Notes implements OnInit {
 
   constructor(
     private noteService: Note,
-    private router: Router
+    private router: Router,
+    private cdr: ChangeDetectorRef
   ) {}
 
   ngOnInit(): void {
@@ -73,6 +74,9 @@ export class Notes implements OnInit {
       next: (res: any) => {
 
         this.notes = res;
+
+        // No zone.js change detection here, so refresh the view by hand.
+        this.cdr.detectChanges();
 
       },
 
