@@ -5,6 +5,9 @@ import { Observable } from 'rxjs';
 @Injectable({
   providedIn: 'root'
 })
+const API_BASE =
+  window.location.port === '4200' ? 'http://localhost:3000' : '/api';
+
 export class Note {
 
   constructor(private http: HttpClient) {}
@@ -21,7 +24,7 @@ export class Note {
   getNotes(): Observable<any> {
 
     return this.http.get(
-      'http://localhost:3000/notes',
+      `${API_BASE}/notes`,
       this.getHeaders()
     );
 
@@ -31,7 +34,7 @@ export class Note {
   addNote(note: any): Observable<any> {
 
     return this.http.post(
-      'http://localhost:3000/notes',
+      `${API_BASE}/notes`,
       note,
       this.getHeaders()
     );
@@ -42,7 +45,7 @@ export class Note {
   updateNote(id: string, note: any): Observable<any> {
 
     return this.http.put(
-      `http://localhost:3000/notes/${id}`,
+      `${API_BASE}/notes/${id}`,
       note,
       this.getHeaders()
     );
@@ -53,7 +56,7 @@ export class Note {
   deleteNote(id: string): Observable<any> {
 
     return this.http.delete(
-      `http://localhost:3000/notes/${id}`,
+      `${API_BASE}/notes/${id}`,
       this.getHeaders()
     );
 
