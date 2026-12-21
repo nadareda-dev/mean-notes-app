@@ -85,6 +85,7 @@
 table{
 
     width:100%;
+    min-width:460px;
     border-collapse:collapse;
     font-size:14px;
 
@@ -96,6 +97,7 @@ th{
     color:#6C5B7B;
     padding:12px 10px;
     border-bottom:2px solid #F0EAF7;
+    white-space:nowrap;
 
 }
 
@@ -104,7 +106,7 @@ td{
     padding:12px 10px;
     border-bottom:1px solid #F5F0FA;
     color:#4A4453;
-    word-break:break-word;
+    white-space:nowrap;
 
 }
 
