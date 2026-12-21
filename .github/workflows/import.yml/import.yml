@@ -1,0 +1,33 @@
+name: Import legacy projects
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  import:
+    if: github.event.head_commit.message == 'import-legacy'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copy Front-end and Back-end into this repo
+        run: |
+          set -e
+          git clone --depth 1 https://github.com/nadareda-dev/Front-end.git /tmp/fe
+          git clone --depth 1 https://github.com/nadareda-dev/Back-end.git /tmp/be
+          mkdir -p notes-app-frontend/legacy notes-app/legacy
+          cp -a /tmp/fe/. notes-app-frontend/legacy/
+          rm -rf notes-app-frontend/legacy/.git
+          cp -a /tmp/be/. notes-app/legacy/
+          rm -rf notes-app/legacy/.git notes-app/legacy/.env
+          ls notes-app-frontend/legacy | wc -l
+          ls notes-app/legacy | wc -l
+      - name: Commit and remove this workflow
+        run: |
+          set -e
+          git config user.name "nadareda-dev"
+          git config user.email "redanada596@gmail.com"
+          git rm -q .github/workflows/import.yml
+          git add -A
+          git commit -m "Import the Front-end and Back-end projects"
+          git push
