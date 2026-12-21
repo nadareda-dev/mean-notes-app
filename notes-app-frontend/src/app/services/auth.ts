@@ -7,7 +7,9 @@ import { Observable } from 'rxjs';
 })
 export class Auth {
 
-  private apiUrl = 'http://localhost:3000';
+  // Local `ng serve` (port 4200) talks to the API on port 3000;
+  // the deployed build is served from the same origin as the API.
+  private apiUrl = window.location.port === '4200' ? 'http://localhost:3000' : '/api';
 
   constructor(private http: HttpClient) {}
 
