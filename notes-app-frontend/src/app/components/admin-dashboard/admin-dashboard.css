@@ -16,7 +16,19 @@
     display:flex;
     justify-content:space-between;
     align-items:center;
+    flex-wrap:wrap;
+    gap:12px;
     margin-bottom:35px;
+
+}
+
+@media (max-width:480px){
+
+    .header h1{
+
+        font-size:24px;
+
+    }
 
 }
 
