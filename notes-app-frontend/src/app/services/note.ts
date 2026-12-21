@@ -2,12 +2,12 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
-@Injectable({
-  providedIn: 'root'
-})
 const API_BASE =
   window.location.port === '4200' ? 'http://localhost:3000' : '/api';
 
+@Injectable({
+  providedIn: 'root'
+})
 export class Note {
 
   constructor(private http: HttpClient) {}
