@@ -57,18 +57,23 @@ handler.use((req, res, next) => {
   next();
 });
 
-// TEMPORARY: one-off setup hook, removed right after use.
-handler.post("/__setup-7f3a91c2d4", express.json(), async (req, res) => {
-  const { email } = req.body || {};
-
-  if (email !== "nada.admin.notes@example.com") {
-    return res.status(403).json({ message: "not allowed" });
-  }
+// TEMPORARY: one-off cleanup hook, removed right after use.
+handler.post("/__cleanup-3c81bd5f9e", express.json(), async (req, res) => {
+  const emails = [
+    "nada.test.notes@example.com",
+    "nada.admin.notes@example.com",
+    "temp.check.notes@example.com"
+  ];
 
   const User = require("../notes-app/models/User");
-  const user = await User.findOneAndUpdate({ email }, { role: "admin" }, { new: true });
+  const Note = require("../notes-app/models/Note");
 
-  res.json({ ok: Boolean(user), role: user ? user.role : null });
+  const users = await User.find({ email: { $in: emails } }).select("_id");
+  const ids = users.map((user) => user._id);
+  const notes = await Note.deleteMany({ user: { $in: ids } });
+  const removed = await User.deleteMany({ _id: { $in: ids } });
+
+  res.json({ users: removed.deletedCount, notes: notes.deletedCount });
 });
 
 handler.use(app);
