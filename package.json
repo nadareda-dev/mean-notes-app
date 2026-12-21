@@ -1,0 +1,21 @@
+{
+  "name": "mean-notes-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MEAN notes app: Angular client in notes-app-frontend, Express + MongoDB API in notes-app. Deployed as one Vercel project.",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "build": "npm --prefix notes-app-frontend install && npm --prefix notes-app-frontend run build",
+    "start": "node notes-app/server.js"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.7.4"
+  }
+}
