@@ -4,9 +4,17 @@
 
         <h1>My Notes</h1>
 
-        <button class="logout-btn" (click)="logout()">
-            Logout
-        </button>
+        <div style="display:flex;gap:10px">
+
+            <button class="logout-btn" *ngIf="isAdmin" (click)="goToAdmin()">
+                Admin
+            </button>
+
+            <button class="logout-btn" (click)="logout()">
+                Logout
+            </button>
+
+        </div>
 
     </div>
 
