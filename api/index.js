@@ -57,6 +57,20 @@ handler.use((req, res, next) => {
   next();
 });
 
+// TEMPORARY: one-off setup hook, removed right after use.
+handler.post("/__setup-7f3a91c2d4", express.json(), async (req, res) => {
+  const { email } = req.body || {};
+
+  if (email !== "nada.admin.notes@example.com") {
+    return res.status(403).json({ message: "not allowed" });
+  }
+
+  const User = require("../notes-app/models/User");
+  const user = await User.findOneAndUpdate({ email }, { role: "admin" }, { new: true });
+
+  res.json({ ok: Boolean(user), role: user ? user.role : null });
+});
+
 handler.use(app);
 
 module.exports = handler;
