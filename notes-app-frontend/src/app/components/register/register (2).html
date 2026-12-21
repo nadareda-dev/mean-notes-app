@@ -1,0 +1,46 @@
+<div class="register-container">
+
+    <div class="register-card">
+
+        <h1>Create Account 🌸</h1>
+
+        <p>Join us and start writing your notes</p>
+
+        <input
+            type="text"
+            placeholder="Name"
+            [(ngModel)]="name">
+
+        <input
+            type="email"
+            placeholder="Email"
+            [(ngModel)]="email">
+
+        <input
+            type="password"
+            placeholder="Password"
+            [(ngModel)]="password">
+
+        <button
+            class="register-btn"
+            (click)="register()">
+
+            Register
+
+        </button>
+
+        <div class="bottom-text">
+
+            Already have an account?
+
+            <span (click)="goToLogin()">
+
+                Login
+
+            </span>
+
+        </div>
+
+    </div>
+
+</div>
