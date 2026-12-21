@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 
@@ -17,7 +17,8 @@ export class AdminDashboard implements OnInit {
 
   constructor(
     private adminService: Admin,
-    private router: Router
+    private router: Router,
+    private cdr: ChangeDetectorRef
   ) {}
 
   ngOnInit(): void {
@@ -33,6 +34,8 @@ export class AdminDashboard implements OnInit {
       next: (res: any) => {
 
         this.users = res;
+
+        this.cdr.detectChanges();
 
       },
 
@@ -54,6 +57,8 @@ export class AdminDashboard implements OnInit {
       next: (res: any) => {
 
         this.notes = res;
+
+        this.cdr.detectChanges();
 
       },
 
