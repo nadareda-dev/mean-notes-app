@@ -1,0 +1,205 @@
+*{
+    box-sizing:border-box;
+}
+
+.page{
+
+    width:90%;
+    max-width:1200px;
+    margin:auto;
+    padding:40px 0;
+
+}
+
+.header{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:35px;
+
+}
+
+.header h1{
+
+    color:#6C5B7B;
+    font-weight:700;
+
+}
+
+.add-note{
+
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+    margin-bottom:40px;
+
+    animation:fade .7s;
+
+}
+
+.add-note h2{
+
+    color:#7B6D8D;
+    margin-bottom:20px;
+
+}
+
+input,
+textarea{
+
+    width:100%;
+    padding:15px;
+    margin-bottom:20px;
+
+    border:none;
+
+    outline:none;
+
+    background:#F6F3FF;
+
+    border-radius:12px;
+
+    font-size:16px;
+
+    transition:.3s;
+
+}
+
+input:focus,
+textarea:focus{
+
+    background:#EEF8FF;
+
+}
+
+.notes-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+
+    gap:25px;
+
+}
+
+.note-card{
+
+    background:white;
+
+    padding:25px;
+
+    border-radius:20px;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+    transition:.35s;
+
+}
+
+.note-card:hover{
+
+    transform:translateY(-8px);
+
+    box-shadow:0 18px 35px rgba(0,0,0,.12);
+
+}
+
+.note-card h3{
+
+    color:#6A5D80;
+
+    margin-bottom:12px;
+
+}
+
+.note-card p{
+
+    color:#555;
+
+    line-height:1.7;
+
+    margin-bottom:20px;
+
+}
+
+.buttons{
+
+    display:flex;
+
+    gap:10px;
+
+}
+
+button{
+
+    border:none;
+
+    cursor:pointer;
+
+    border-radius:12px;
+
+    padding:10px 18px;
+
+    transition:.3s;
+
+    font-weight:600;
+
+}
+
+button:hover{
+
+    transform:scale(1.05);
+
+}
+
+.add-btn{
+
+    background:#F8C8DC;
+
+}
+
+.update-btn{
+
+    background:#E8D5FF;
+
+}
+
+.edit-btn{
+
+    background:#D8EEFF;
+
+}
+
+.delete-btn{
+
+    background:#FFD6DD;
+
+}
+
+.logout-btn{
+
+    background:#D6F4FF;
+
+}
+
+@keyframes fade{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(20px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
