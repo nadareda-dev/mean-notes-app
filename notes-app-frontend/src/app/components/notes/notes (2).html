@@ -1,0 +1,80 @@
+<div class="page">
+
+    <div class="header">
+
+        <h1>My Notes</h1>
+
+        <button class="logout-btn" (click)="logout()">
+            Logout
+        </button>
+
+    </div>
+
+    <div class="add-note">
+
+        <h2>{{ isEditing ? 'Update Note' : 'Add New Note' }}</h2>
+
+        <input
+            type="text"
+            placeholder="Title"
+            [(ngModel)]="title">
+
+        <textarea
+            rows="5"
+            placeholder="Write your note..."
+            [(ngModel)]="content">
+        </textarea>
+
+        <button
+            *ngIf="!isEditing"
+            class="add-btn"
+            (click)="addNote()">
+
+            Add Note
+
+        </button>
+
+        <button
+            *ngIf="isEditing"
+            class="update-btn"
+            (click)="updateNote()">
+
+            Update Note
+
+        </button>
+
+    </div>
+
+    <div class="notes-grid">
+
+        <div class="note-card" *ngFor="let note of notes">
+
+            <h3>{{note.title}}</h3>
+
+            <p>{{note.content}}</p>
+
+            <div class="buttons">
+
+                <button
+                    class="edit-btn"
+                    (click)="editNote(note)">
+
+                    Edit
+
+                </button>
+
+                <button
+                    class="delete-btn"
+                    (click)="deleteNote(note._id)">
+
+                    Delete
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
