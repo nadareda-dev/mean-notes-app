@@ -77,17 +77,34 @@ Registration always creates a `user`. To try the admin endpoints, set `role: "ad
 - `.env` is not in the repository. Copy `.env.example` and fill in your own values.
 - `notes-app-frontend/.angular` and `node_modules` are build output, not source.
 
-## Deploy it live (free tier)
+## Live deployment
 
-GitHub Pages cannot host this app: the API needs Node and a database. The free path is three pieces:
+The app runs at **https://mean-notes-app.vercel.app** - one Vercel project serving both halves:
 
-1. **Database - MongoDB Atlas free cluster**
-   Create a free account at [cloud.mongodb.com](https://cloud.mongodb.com), create an M0 cluster, add a database user, allow network access from `0.0.0.0/0`, and copy the connection string. It looks like `mongodb+srv://<user>:<password>@cluster0.xxxxx.mongodb.net/notesDB`.
+- the Angular client is built from `notes-app-frontend/` and served from the project root;
+- the Express API is mounted as a single serverless function in `api/index.js`, reachable under `/api/...` (for example `https://mean-notes-app.vercel.app/api/notes`).
 
-2. **API - Render free web service**
-   New Web Service from this repository, root directory `notes-app`, build command `npm install`, start command `npm start`. Set `MONGO_URL` to the Atlas string and `JWT_SECRET` to a long random string (`PORT` is provided by Render). Note the URL, for example `https://notes-api.onrender.com`.
+`api/index.js` is deploy plumbing, not app logic: it opens the MongoDB connection (serverless functions can be frozen between requests), strips the `/api` prefix, and hands the request to the unchanged Express app in `notes-app/app.js`. `vercel.json` holds the build command, the output directory and the rewrites that send `/api/*` to the function and every other path to `index.html`, so Angular's routes survive a page reload.
 
-3. **Client - Angular**
-   Point the client at the API: the base URL is `http://localhost:3000` in `notes-app-frontend/src/app/services/auth.ts` and `note.ts`; change it to the Render URL, then `npm run build` and publish the output to GitHub Pages, Vercel or Netlify.
+The client calls the API on its own origin: `src/app/services/auth.ts`, `note.ts` and `admin.ts` use `/api` in the deployed build and `http://localhost:3000` when you run `ng serve` on port 4200.
 
-Free-tier notes: a Render free service sleeps after inactivity, so the first request after a quiet period takes about 30 seconds, and an Atlas M0 cluster has a 512 MB limit.
+### Environment variables
+
+Set these on the Vercel project (Project -> Settings -> Environment Variables):
+
+| Name | Value |
+| --- | --- |
+| `MONGO_USER` | the Atlas database user |
+| `MONGO_PASS` | that user's password |
+| `MONGO_HOST` | the Atlas host, e.g. `cluster0.xxxxx.mongodb.net` |
+| `JWT_SECRET` | a long random string |
+
+`MONGO_URL` also works instead of the three `MONGO_*` values; `config/db.js` prefers it when it is set.
+
+### Admin access
+
+Registration always creates a `user`. To get the admin dashboard, set `role: "admin"` on a user document in Atlas (Data Explorer -> `notesDB` -> `users`), then log in again so the new token carries the role. The Notes page then shows an **Admin** button, and `/admin` lists every user and every note with a delete action.
+
+### Other hosts
+
+Any Node host works the same way: `notes-app/` needs `MONGO_URL` (or the three `MONGO_*` values) and `JWT_SECRET`, plus a start command of `npm start`. Build the client with `npm run build` and point its API base at that server's URL.
