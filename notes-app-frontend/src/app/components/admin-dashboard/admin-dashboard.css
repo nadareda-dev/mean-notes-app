@@ -1,1 +1,148 @@
+*{
+    box-sizing:border-box;
+}
 
+.page{
+
+    width:90%;
+    max-width:1200px;
+    margin:auto;
+    padding:40px 0;
+
+}
+
+.header{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:35px;
+
+}
+
+.header h1{
+
+    color:#6C5B7B;
+    font-weight:700;
+
+}
+
+.logout-btn{
+
+    background:#FF7EB3;
+    color:white;
+    border:none;
+    padding:10px 22px;
+    border-radius:12px;
+    font-weight:600;
+    cursor:pointer;
+
+}
+
+.panel{
+
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+    margin-bottom:40px;
+
+}
+
+.panel h2{
+
+    color:#6C5B7B;
+    margin-top:0;
+
+}
+
+.table-wrap{
+
+    overflow-x:auto;
+
+}
+
+table{
+
+    width:100%;
+    border-collapse:collapse;
+    font-size:14px;
+
+}
+
+th{
+
+    text-align:left;
+    color:#6C5B7B;
+    padding:12px 10px;
+    border-bottom:2px solid #F0EAF7;
+
+}
+
+td{
+
+    padding:12px 10px;
+    border-bottom:1px solid #F5F0FA;
+    color:#4A4453;
+    word-break:break-word;
+
+}
+
+.notes-grid{
+
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+    gap:25px;
+
+}
+
+.note-card{
+
+    background:linear-gradient(135deg,#FFF8FC 0%,#F8F4FF 100%);
+    border-radius:18px;
+    padding:22px;
+    box-shadow:0 6px 18px rgba(0,0,0,.06);
+
+}
+
+.note-card h3{
+
+    color:#6C5B7B;
+    margin:0 0 10px;
+
+}
+
+.note-card p{
+
+    color:#5A5463;
+    line-height:1.6;
+    white-space:pre-wrap;
+
+}
+
+.note-card small{
+
+    color:#9A93A8;
+    display:block;
+    margin-bottom:12px;
+
+}
+
+.buttons{
+
+    display:flex;
+    gap:10px;
+
+}
+
+.delete-btn{
+
+    background:#FF7EB3;
+    color:white;
+    border:none;
+    padding:8px 18px;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:600;
+
+}
