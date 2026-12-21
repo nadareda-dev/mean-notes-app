@@ -26,9 +26,13 @@ const register = async (req, res) => {
             password: hashedPassword
         });
 
+        // Never send the password hash back to the client
+        const createdUser = user.toObject();
+        delete createdUser.password;
+
         res.status(201).json({
             message: "User Registered Successfully",
-            user
+            user: createdUser
         });
 
     } catch (error) {
