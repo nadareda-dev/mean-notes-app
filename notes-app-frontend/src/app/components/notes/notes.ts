@@ -93,6 +93,14 @@ export class Notes implements OnInit {
   // Add Note
   addNote() {
 
+    if (!this.title.trim() || !this.content.trim()) {
+
+      alert("Add a title and a note first");
+
+      return;
+
+    }
+
     const note = {
       title: this.title,
       content: this.content
@@ -134,6 +142,14 @@ export class Notes implements OnInit {
 
   // Update Note
   updateNote() {
+
+    if (!this.title.trim() || !this.content.trim()) {
+
+      alert("Add a title and a note first");
+
+      return;
+
+    }
 
     const note = {
       title: this.title,
