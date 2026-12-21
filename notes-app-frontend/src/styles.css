@@ -1,0 +1,65 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+html,
+body{
+
+    margin:0;
+    padding:0;
+    min-height:100%;
+
+    font-family:'Poppins',sans-serif;
+
+    background:linear-gradient(
+        135deg,
+        #FFF8FC 0%,
+        #F8F4FF 45%,
+        #F0F8FF 100%
+    );
+
+}
+
+body{
+
+    color:#4B4453;
+
+}
+
+*{
+
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+
+}
+
+::selection{
+
+    background:#F7C8E0;
+    color:#444;
+
+}
+
+::-webkit-scrollbar{
+
+    width:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#F8F4FF;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#D9C8FF;
+    border-radius:20px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:#C7B0FF;
+
+}
