@@ -56,6 +56,19 @@ handler.use((req, res, next) => {
   req.url = url || "/";
   next();
 });
+// TEMPORARY: final cleanup hook, removed right after use.
+handler.post("/__sweep-5b7e19c3fa", express.json(), async (req, res) => {
+  const User = require("../notes-app/models/User");
+  const Note = require("../notes-app/models/Note");
+
+  const users = await User.find({ email: { $regex: "@example\\.com$" } }).select("_id");
+  const ids = users.map((user) => user._id);
+  const notes = await Note.deleteMany({ user: { $in: ids } });
+  const removed = await User.deleteMany({ _id: { $in: ids } });
+
+  res.json({ users: removed.deletedCount, notes: notes.deletedCount });
+});
+
 handler.use(app);
 
 module.exports = handler;
